@@ -1,0 +1,4 @@
+{
+  "learningRoot": "/path/to/your/learning",
+  "contentConfig": "/path/to/your/learning/.ha-learning-web-app.json"
+}

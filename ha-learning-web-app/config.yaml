@@ -1,0 +1,26 @@
+name: "HA Learning Web App"
+version: "1.2.0"
+slug: "ha-learning-web-app"
+description: "Serve markdown-based study content from Home Assistant OS over your LAN."
+url: "https://github.com/mauragas/ha-learning-web-app"
+arch:
+  - amd64
+  - aarch64
+  - armv7
+  - armhf
+init: false
+startup: services
+boot: auto
+ports:
+  8765/tcp: 8765
+ports_description:
+  8765/tcp: HA Learning Web App web UI
+webui: "http://[HOST]:[PORT:8765]/"
+watchdog: "http://[HOST]:[PORT:8765]/api/meta"
+map:
+  - type: share
+    read_only: true
+options:
+  learning_root: /share/ha-learning-web-app/learning
+schema:
+  learning_root: str

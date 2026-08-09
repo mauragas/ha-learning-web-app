@@ -1,0 +1,10 @@
+app/__pycache__/
+app/tests/
+app/home-assistant-addon-template/
+app/plans/
+app/dist/
+app/.local-data/
+app/build_home_assistant_addon.py
+app/install.sh
+app/launcher.py
+app/package.json

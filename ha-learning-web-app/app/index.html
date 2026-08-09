@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HA Learning Web App</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell" id="app-shell">
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+      <aside class="sidebar" id="app-sidebar">
+        <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-controls="app-sidebar" aria-expanded="true">
+          <span class="sidebar-toggle-icon" aria-hidden="true">✕</span>
+          <span class="sidebar-toggle-label">Close</span>
+        </button>
+        <div class="sidebar-header">
+          <p class="eyebrow">Local study app</p>
+          <h1>Learning Library</h1>
+          <p class="sidebar-copy">Questions and notes are loaded from your current local markdown files.</p>
+        </div>
+
+        <form id="search-form" class="search-panel" autocomplete="off">
+          <label for="search-input">Search the learning folder</label>
+          <div class="search-row">
+            <input id="search-input" name="query" type="search" placeholder="Find a topic, question, or note">
+            <button type="submit">Search</button>
+          </div>
+          <button id="clear-search" type="button" class="button-secondary">Clear</button>
+        </form>
+
+        <div class="sidebar-actions">
+          <button id="back-to-root-sidebar" class="button-secondary" type="button">Back to paths</button>
+        </div>
+
+        <section class="sidebar-section">
+          <div class="sidebar-section-header">
+            <h2 id="library-title">Documents</h2>
+            <span id="library-count" class="badge"></span>
+          </div>
+          <div id="library-status" class="sidebar-status">Loading library...</div>
+          <ul id="library-list" class="library-list" aria-labelledby="library-title"></ul>
+        </section>
+      </aside>
+
+      <main class="content-shell">
+        <section id="root-overview" class="root-overview" hidden>
+          <div class="root-overview-header">
+            <div>
+              <p class="eyebrow">Study library</p>
+              <h2>Pick a path or practice exam</h2>
+              <p class="toolbar-meta">Choose a path tile for focused study or launch a mixed practice exam session.</p>
+            </div>
+            <button id="root-overview-refresh" class="button-secondary" type="button">Refresh</button>
+          </div>
+
+          <section id="exam-overview" class="exam-overview" hidden>
+            <div class="root-overview-section-header">
+              <div>
+                <p class="eyebrow">Practice exams</p>
+                <h3>Simulated exam sessions</h3>
+                <p class="toolbar-meta">Start one mixed unanswered-question session at a time and resume it until you restart.</p>
+              </div>
+            </div>
+            <div id="exam-overview-grid" class="exam-overview-grid"></div>
+          </section>
+
+          <section class="root-overview-paths">
+            <div class="root-overview-section-header">
+              <div>
+                <p class="eyebrow">Study paths</p>
+                <h3>Browse by topic</h3>
+              </div>
+            </div>
+            <div id="root-overview-grid" class="root-overview-grid"></div>
+          </section>
+        </section>
+
+        <header class="content-toolbar">
+          <div>
+            <p id="document-path" class="eyebrow">No document selected</p>
+            <h2 id="document-title">Select a learning document</h2>
+            <p id="document-meta" class="toolbar-meta">The app will load questions and notes on demand.</p>
+          </div>
+          <div class="toolbar-actions">
+            <button id="back-to-root" class="button-secondary" type="button">Back to paths</button>
+            <button id="clear-current-progress" class="button-secondary" type="button">Clear answers</button>
+            <label class="checkbox-label">
+              <input id="unanswered-only" type="checkbox">
+              <span>Show only unanswered</span>
+            </label>
+            <label class="checkbox-label">
+              <input id="completed-notes-only" type="checkbox">
+              <span>Show completed notes</span>
+            </label>
+            <a id="source-link" class="button-link button-secondary" href="#" target="_blank" rel="noreferrer">Open raw source</a>
+            <button id="refresh-document" type="button">Refresh content</button>
+          </div>
+        </header>
+
+        <section id="document-status" class="document-status">Loading...</section>
+        <section id="document-view" class="document-view" aria-live="polite"></section>
+
+        <section id="exam-shell" class="exam-shell" hidden>
+          <header class="exam-toolbar">
+            <div>
+              <p class="eyebrow">Practice exam</p>
+              <h2 id="exam-title">Choose a practice exam</h2>
+              <p id="exam-meta" class="toolbar-meta">A mixed unanswered-question session will appear here.</p>
+            </div>
+            <div class="toolbar-actions exam-toolbar-actions">
+              <button id="exam-exit" class="button-secondary" type="button">Exit exam</button>
+              <button id="exam-summary-toggle" class="button-secondary" type="button">Go to summary</button>
+              <button id="exam-restart" class="button-secondary" type="button">Restart exam</button>
+            </div>
+            <div class="exam-progress-shell">
+              <progress id="exam-progress-bar" class="exam-progress-bar" max="100" value="0">0%</progress>
+              <span class="exam-progress-track" aria-hidden="true">
+                <span id="exam-progress-fill" class="exam-progress-fill"></span>
+              </span>
+            </div>
+          </header>
+
+          <section id="exam-status" class="document-status"></section>
+          <section id="exam-view" class="exam-view" aria-live="polite"></section>
+
+          <nav class="exam-navigation" aria-label="Exam question navigation">
+            <button id="exam-previous" class="button-secondary" type="button">Previous question</button>
+            <button id="exam-next" type="button">Next question</button>
+          </nav>
+        </section>
+      </main>
+    </div>
+
+    <button id="scroll-to-top" class="scroll-top-button" type="button" aria-label="Scroll to top" title="Scroll to top" hidden>
+      <span class="scroll-top-icon" aria-hidden="true">↑</span>
+    </button>
+
+    <section id="mermaid-viewer" class="mermaid-viewer" hidden aria-hidden="true">
+      <dialog class="mermaid-viewer-shell" open aria-labelledby="mermaid-viewer-title">
+        <div class="mermaid-viewer-toolbar">
+          <div>
+            <p class="eyebrow">Diagram viewer</p>
+            <h2 id="mermaid-viewer-title">Mermaid diagram</h2>
+          </div>
+          <div class="mermaid-viewer-actions">
+            <span id="mermaid-zoom-level" class="badge mermaid-zoom-level">100%</span>
+            <button id="mermaid-zoom-out" class="button-secondary" type="button">Zoom out</button>
+            <button id="mermaid-zoom-reset" class="button-secondary" type="button">Reset</button>
+            <button id="mermaid-zoom-in" class="button-secondary" type="button">Zoom in</button>
+            <button id="mermaid-viewer-close" type="button">Close</button>
+          </div>
+        </div>
+        <div id="mermaid-viewer-canvas" class="mermaid-viewer-canvas"></div>
+      </dialog>
+    </section>
+
+    <template id="library-item-template">
+      <li>
+        <button type="button" class="library-item">
+          <span class="library-item-title"></span>
+          <span class="library-item-meta"></span>
+          <span class="library-item-progress" aria-hidden="true" hidden>
+            <span class="library-item-progress-fill"></span>
+          </span>
+        </button>
+      </li>
+    </template>
+
+    <script type="module">
+      try {
+        const markedModule = await import('https://cdn.jsdelivr.net/npm/marked@12.0.2/lib/marked.esm.js');
+        window.learningAppMarked = markedModule.marked ?? markedModule.default ?? markedModule;
+        window.dispatchEvent(new CustomEvent('learning-app-markdown-ready'));
+      } catch (error) {
+        console.warn('Markdown enhancement unavailable, using local fallback renderer.', error);
+      }
+
+      try {
+        const mermaidModule = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+        const mermaid = mermaidModule.default ?? mermaidModule;
+        mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'loose' });
+        window.learningAppMermaid = mermaid;
+        window.dispatchEvent(new CustomEvent('learning-app-mermaid-ready'));
+      } catch (error) {
+        console.warn('Mermaid enhancement unavailable, using code-block fallback.', error);
+      }
+    </script>
+    <script src="markdown-inline.js" defer></script>
+    <script src="markdown-renderer.js" defer></script>
+    <script src="code-highlighter.js" defer></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">HA Learning Web App</title>
+  <desc id="desc">A stylized notebook with question and answer cards.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="card" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#22c55e" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="url(#bg)" />
+  <rect x="28" y="22" width="72" height="84" rx="12" fill="#e2e8f0" opacity="0.98" />
+  <rect x="36" y="34" width="56" height="18" rx="9" fill="url(#card)" />
+  <rect x="36" y="60" width="40" height="8" rx="4" fill="#64748b" />
+  <rect x="36" y="74" width="46" height="8" rx="4" fill="#64748b" />
+  <circle cx="89" cy="79" r="11" fill="#0ea5e9" />
+  <path d="M84 79l4 4 7-9" fill="none" stroke="#f8fafc" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" />
+  <path d="M46 44c1.6-5.6 8-8.4 12.9-5.8 4.7 2.4 6.2 8.7 3 13-.9 1.3-2.1 2.2-3.4 3.2-1.9 1.3-3.7 2.6-3.8 5" fill="none" stroke="#f8fafc" stroke-linecap="round" stroke-width="4" />
+  <circle cx="56" cy="66" r="2.8" fill="#f8fafc" />
+</svg>

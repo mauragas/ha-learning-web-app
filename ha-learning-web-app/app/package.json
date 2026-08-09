@@ -1,0 +1,10 @@
+{
+  "name": "ha-learning-web-app",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mauragas/ha-learning-web-app.git"
+  }
+}

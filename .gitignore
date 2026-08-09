@@ -1,0 +1,22 @@
+# Python
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+
+# Node
+**/node_modules/
+
+# Local build and runtime artifacts
+ha-learning-web-app/app/.local-data/
+ha-learning-web-app/app/dist/
+ha-learning-web-app.local.json
+*.sqlite3
+
+# Virtual environments
+.venv/
+venv/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
